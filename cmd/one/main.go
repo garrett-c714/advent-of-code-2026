@@ -43,11 +43,7 @@ func one(scanner *bufio.Scanner) {
 
 		//log.Printf("IdNum: %s\n", idNum)
 
-		if _, ok := occurrences[idNum]; ok {
-			occurrences[idNum] += 1
-		} else {
-			occurrences[idNum] = 1
-		}
+		occurrences[idNum] += 1
 	}
 
 	countsSlice := make([]Entry, 0, len(occurrences))
@@ -78,11 +74,7 @@ func two(scanner *bufio.Scanner) {
 
 		//log.Printf("IdNum: %s\n", idNum)
 
-		if _, ok := occurrences[idNum]; ok {
-			occurrences[idNum] += 1
-		} else {
-			occurrences[idNum] = 1
-		}
+		occurrences[idNum] += 1
 	}
 
 	countsSlice := make([]Entry, 0, len(occurrences))
