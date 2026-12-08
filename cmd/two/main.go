@@ -6,6 +6,8 @@ import (
 	"log"
 	"os"
 	"strings"
+	"slices"
+	"cmp"
 )
 
 func main() {
@@ -20,17 +22,20 @@ func main() {
 	defer file.Close()
 
 	scanner := bufio.NewScanner(file)
-
-	switch os.Args[1] {
-	case "one":
-		one(scanner)
-	}
-}
-
-func one(scanner *bufio.Scanner) {
 	scanner.Scan()
 	program := scanner.Text()
 
+	switch os.Args[1] {
+	case "one":
+		dist := one(program)
+		log.Printf("Total distance traveled: %d\n", dist)
+	case "two":
+		dist := two(program)
+		log.Printf("Distance traveled on new program: %d\n", dist)
+	}
+}
+
+func one(program string) int {
 	//log.Printf("Program: %s\n", program)
 
 	path := "roygbv"
@@ -52,5 +57,19 @@ func one(scanner *bufio.Scanner) {
 		curLocation = string(nextSeek)
 	}
 
-	log.Printf("Total distance traveled: %d\n", distance)
+	return distance
+}
+
+func two(program string) int {
+	path := "roygbv"
+	hierarchy := path[1:] + string(path[0])
+
+	programSlice := []byte(program)
+
+	slices.SortFunc(programSlice, func(a, b byte) int {
+		return cmp.Compare(strings.IndexByte(hierarchy, b), strings.IndexByte(hierarchy, a))
+	})
+
+	log.Printf("Reordered Program: %s\n", programSlice)
+	return one(string(programSlice))
 }
