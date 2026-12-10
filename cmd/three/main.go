@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"log"
 	"os"
+	"fmt"
 )
 
 func main() {
@@ -11,7 +12,7 @@ func main() {
 		return
 	}
 
-	file, err := os.Open("inputs/03-input.test.2.txt")
+	file, err := os.Open("inputs/03-input.txt")
 	if err != nil {
 		log.Fatal("Could not open input file!")
 	}
@@ -22,7 +23,7 @@ func main() {
 	switch os.Args[1] {
 	case "one":
 		squares := one(scanner)
-		log.Printf("Number of Squares: %d\n", squares)
+		fmt.Println("Number of Squares: ", squares)
 	}
 }
 
@@ -44,6 +45,8 @@ func one(scanner *bufio.Scanner) int {
 			}
 		}
 
+		//fmt.Println("Tree Indices: ", treeIdxs)
+
 		// Check pairs of indices
 		for j := range len(treeIdxs) - 1 {
 			k := j + 1
@@ -54,6 +57,7 @@ func one(scanner *bufio.Scanner) int {
 				dist := rTree - lTree
 
 				if (i + dist) >= len(forest) {
+					k++
 					continue
 				}
 
