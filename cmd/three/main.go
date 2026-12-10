@@ -2,9 +2,9 @@ package main
 
 import (
 	"bufio"
+	"fmt"
 	"log"
 	"os"
-	"fmt"
 )
 
 func main() {
@@ -24,6 +24,14 @@ func main() {
 	case "one":
 		squares := one(scanner)
 		fmt.Println("Number of Squares: ", squares)
+
+	case "two":
+		//one(scanner)
+		file.Seek(0, 0)
+
+		twoScanner := bufio.NewScanner(file)
+		rotatedSquares := two(twoScanner)
+		fmt.Println("Number of Rotated Squares: ", rotatedSquares)
 	}
 }
 
@@ -72,4 +80,8 @@ func one(scanner *bufio.Scanner) int {
 	}
 
 	return squares
+}
+
+func two(scanner *bufio.Scanner) int {
+
 }
