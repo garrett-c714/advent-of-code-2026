@@ -12,7 +12,7 @@ func main() {
 		return
 	}
 
-	file, err := os.Open("inputs/03-input.txt")
+	file, err := os.Open("inputs/03-input.test.b1.txt")
 	if err != nil {
 		log.Fatal("Could not open input file!")
 	}
@@ -35,6 +35,16 @@ func main() {
 		rotatedSquares := two(forest)
 		fmt.Println("Number of Rotated Squares: ", rotatedSquares)
 	}
+}
+
+func inForest(forest []string, row int, col int) bool {
+	width := len(forest[0])
+	height := len(forest)
+
+	boundedX := col >= 0 && col < width
+	boundedY := row >= 0 && row < height
+
+	return boundedX && boundedY
 }
 
 func one(forest []string) int {
@@ -79,5 +89,57 @@ func one(forest []string) int {
 }
 
 func two(forest []string) int {
-	return 1
+	squares := 0
+
+	for i := range len(forest) - 1 {
+
+		// Get indices of trees in row
+		var treeIdxs []int
+		for j := range len(forest[i]) {
+			if forest[i][j] == '#' {
+				treeIdxs = append(treeIdxs, j)
+			}
+		}
+
+		for _, idx := range treeIdxs {
+			j := idx + 1
+			for j < len(forest[i]) {
+				k := i + 1
+				for k < len(forest) {
+
+					rightCorner := forest[j][k] == '#'
+					if !rightCorner {
+						k++
+						continue
+					}
+
+					horzDiff := j - idx
+					vertDiff := k - i
+
+					xCheck := idx - vertDiff
+					yCheck := i + horzDiff
+
+					if inForest(forest, xCheck, yCheck) {
+						if forest[xCheck][yCheck] == '#' {
+							xCheck2 := j - vertDiff
+							yCheck2 := k + horzDiff
+
+							if inForest(forest, xCheck2, yCheck2) {
+								if forest[xCheck2][yCheck2] == '#' {
+									squares++
+								}
+							}
+						}
+					}
+
+					k++
+				}
+
+				j++
+			}
+		}
+
+	}
+
+	return squares
 }
