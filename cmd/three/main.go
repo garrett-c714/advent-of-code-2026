@@ -12,7 +12,7 @@ func main() {
 		return
 	}
 
-	file, err := os.Open("inputs/03-input.test.b3.txt")
+	file, err := os.Open("inputs/03-input.txt")
 	if err != nil {
 		log.Fatal("Could not open input file!")
 	}
@@ -32,8 +32,11 @@ func main() {
 		fmt.Println("Number of Squares: ", squares)
 
 	case "two":
+		squares := one(forest)
 		rotatedSquares := two(forest)
+		fmt.Println("Number of Regular Squares: ", squares)
 		fmt.Println("Number of Rotated Squares: ", rotatedSquares)
+		fmt.Println("Total Number of Squares: ", squares + rotatedSquares)
 	}
 }
 
@@ -102,7 +105,7 @@ func two(forest []string) int {
 		}
 
 		for _, idx := range treeIdxs {
-			log.Printf("Starting tree @ [%d, %d]\n", i, idx)
+			//log.Printf("Starting tree @ [%d, %d]\n", i, idx)
 			j := idx + 1
 			for j < len(forest[i]) {
 				k := i + 1
@@ -114,7 +117,7 @@ func two(forest []string) int {
 						continue
 					}
 
-					log.Printf("Found right corner @ [%d, %d]\n", j, k)
+					//log.Printf("Found right corner @ [%d, %d]\n", j, k)
 
 					horzDiff := j - idx
 					vertDiff := k - i
