@@ -20,30 +20,26 @@ func main() {
 
 	scanner := bufio.NewScanner(file)
 
-	switch os.Args[1] {
-	case "one":
-		squares := one(scanner)
-		fmt.Println("Number of Squares: ", squares)
-
-	case "two":
-		//one(scanner)
-		file.Seek(0, 0)
-
-		twoScanner := bufio.NewScanner(file)
-		rotatedSquares := two(twoScanner)
-		fmt.Println("Number of Rotated Squares: ", rotatedSquares)
-	}
-}
-
-func one(scanner *bufio.Scanner) int {
 	var forest []string
-
 	for scanner.Scan() {
 		row := scanner.Text()
 		forest = append(forest, row)
 	}
 
+	switch os.Args[1] {
+	case "one":
+		squares := one(forest)
+		fmt.Println("Number of Squares: ", squares)
+
+	case "two":
+		rotatedSquares := two(forest)
+		fmt.Println("Number of Rotated Squares: ", rotatedSquares)
+	}
+}
+
+func one(forest []string) int {
 	squares := 0
+
 	for i := range len(forest) - 1 {
 		// Get indices of trees in row
 		var treeIdxs []int
@@ -82,6 +78,6 @@ func one(scanner *bufio.Scanner) int {
 	return squares
 }
 
-func two(scanner *bufio.Scanner) int {
-
+func two(forest []string) int {
+	return 1
 }
