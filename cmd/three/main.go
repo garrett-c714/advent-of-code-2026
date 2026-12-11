@@ -12,7 +12,7 @@ func main() {
 		return
 	}
 
-	file, err := os.Open("inputs/03-input.test.b1.txt")
+	file, err := os.Open("inputs/03-input.test.b3.txt")
 	if err != nil {
 		log.Fatal("Could not open input file!")
 	}
@@ -102,27 +102,30 @@ func two(forest []string) int {
 		}
 
 		for _, idx := range treeIdxs {
+			log.Printf("Starting tree @ [%d, %d]\n", i, idx)
 			j := idx + 1
 			for j < len(forest[i]) {
 				k := i + 1
 				for k < len(forest) {
 
-					rightCorner := forest[j][k] == '#'
+					rightCorner := forest[k][j] == '#'
 					if !rightCorner {
 						k++
 						continue
 					}
 
+					log.Printf("Found right corner @ [%d, %d]\n", j, k)
+
 					horzDiff := j - idx
 					vertDiff := k - i
 
-					xCheck := idx - vertDiff
-					yCheck := i + horzDiff
+					yCheck := idx - vertDiff
+					xCheck := i + horzDiff
 
 					if inForest(forest, xCheck, yCheck) {
 						if forest[xCheck][yCheck] == '#' {
-							xCheck2 := j - vertDiff
-							yCheck2 := k + horzDiff
+							yCheck2 := j - vertDiff
+							xCheck2 := k + horzDiff
 
 							if inForest(forest, xCheck2, yCheck2) {
 								if forest[xCheck2][yCheck2] == '#' {
